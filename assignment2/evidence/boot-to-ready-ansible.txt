@@ -1,0 +1,4 @@
+Clock start: the moment aws ec2 run-instances returned (instance requested).
+Clock stop: the first curl to the instance on port 80 that returned HTTP 200.
+Path: stock Amazon Linux 2023 AMI, SSM agent registration, dynamic inventory, webserver role over SSM.
+converge-on-boot: 74 seconds

@@ -1,0 +1,4 @@
+Clock start: the moment aws ec2 run-instances returned (instance requested).
+Clock stop: the first curl to the instance on port 80 that returned HTTP 200.
+Path: golden AMI baked by Packer with the same webserver role; no configuration step at launch.
+golden-ami: 19 seconds

@@ -1,0 +1,24 @@
+acs730-a2-web-1 | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Distribution: Amazon 2023</p>
+    <p>Served by: acs730web on port 80</p>
+    <p>Document root: /opt/acs730-web</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
+acs730-a2-web-0 | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Distribution: Amazon 2023</p>
+    <p>Served by: acs730web on port 80</p>
+    <p>Document root: /opt/acs730-web</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
