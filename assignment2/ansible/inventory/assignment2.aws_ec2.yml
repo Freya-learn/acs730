@@ -1,0 +1,27 @@
+---
+# amazon.aws.aws_ec2 -- builds the host list by querying EC2 at run time.
+# No host names, IPs or instance ids are kept in this repository.
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+# Only this assignment's instances, and only ones that are running.
+filters:
+  "tag:Assignment": assignment2
+  instance-state-name: running
+
+# Show each host by its Name tag. The instance id is looked up at run
+# time and handed to Session Manager, which is what SSM connects to.
+hostnames:
+  - tag:Name
+
+compose:
+  ansible_host: instance_id
+  ansible_aws_ssm_instance_id: instance_id
+
+# Role=web becomes the group "role_web", recomputed on every run.
+keyed_groups:
+  - key: tags.Role
+    prefix: role
+    separator: "_"
