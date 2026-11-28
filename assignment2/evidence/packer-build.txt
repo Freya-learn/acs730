@@ -1,3 +1,4 @@
+# Raw output of packer build. Addresses and the id of the temporary build instance are redacted; the AMI id is kept.
 [1;32mgolden-web.amazon-ebs.web: output will be in this color.[0m
 
 [1;32m==> golden-web.amazon-ebs.web: Prevalidating any provided VPC information[0m
@@ -6,12 +7,12 @@
 [1;32m==> golden-web.amazon-ebs.web: Creating temporary keypair: packer_6b0a3b87-3ae5-d337-fce1-427adacc3c99[0m
 [1;32m==> golden-web.amazon-ebs.web: Creating temporary security group for this instance: packer_6b0a3b88-9b4d-65da-f2b4-ba40e20e91be[0m
 [1;32m==> golden-web.amazon-ebs.web: Checking current host's public IP...[0m
-[1;32m==> golden-web.amazon-ebs.web: Current host's public IP: 54.163.59.76[0m
-[1;32m==> golden-web.amazon-ebs.web: Authorizing access to port 22 from [54.163.59.76/32] in the temporary security groups...[0m
+[1;32m==> golden-web.amazon-ebs.web: Current host's public IP: <redacted-ip>[0m
+[1;32m==> golden-web.amazon-ebs.web: Authorizing access to port 22 from [<redacted-ip>/32] in the temporary security groups...[0m
 [1;32m==> golden-web.amazon-ebs.web: Launching a source AWS instance...[0m
-[0;32m    golden-web.amazon-ebs.web: Instance ID: i-07743ce472c7fcdd8[0m
-[1;32m==> golden-web.amazon-ebs.web: Waiting for instance (i-07743ce472c7fcdd8) to become ready...[0m
-[1;32m==> golden-web.amazon-ebs.web: Using SSH communicator to connect: 100.48.95.230[0m
+[0;32m    golden-web.amazon-ebs.web: Instance ID: <redacted-instance-id>[0m
+[1;32m==> golden-web.amazon-ebs.web: Waiting for instance (<redacted-instance-id>) to become ready...[0m
+[1;32m==> golden-web.amazon-ebs.web: Using SSH communicator to connect: <redacted-ip>[0m
 [1;32m==> golden-web.amazon-ebs.web: Waiting for SSH to become available...[0m
 [1;32m==> golden-web.amazon-ebs.web: Connected to SSH![0m
 [1;32m==> golden-web.amazon-ebs.web: Provisioning with Ansible...[0m
@@ -56,7 +57,7 @@
 [1;32m==> golden-web.amazon-ebs.web: Stopping the source instance...[0m
 [0;32m    golden-web.amazon-ebs.web: Stopping instance[0m
 [1;32m==> golden-web.amazon-ebs.web: Waiting for the instance to stop...[0m
-[1;32m==> golden-web.amazon-ebs.web: Creating AMI acs730-a2-web-20261128-022511 from instance i-07743ce472c7fcdd8[0m
+[1;32m==> golden-web.amazon-ebs.web: Creating AMI acs730-a2-web-20261128-022511 from instance <redacted-instance-id>[0m
 [1;32m==> golden-web.amazon-ebs.web: Attaching run tags to AMI...[0m
 [0;32m    golden-web.amazon-ebs.web: AMI: ami-01399755a04e8c4a0[0m
 [1;32m==> golden-web.amazon-ebs.web: Waiting for AMI to become ready...[0m
