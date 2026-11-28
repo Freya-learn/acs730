@@ -1,0 +1,84 @@
+name: assignment2
+
+# Scoped to this assignment's folder. Runs on the assignment2 branch only,
+# so merging to main does not create infrastructure again after cleanup.
+on:
+  push:
+    branches: [ assignment2 ]
+    paths:
+      - "assignment2/**"
+      - "!assignment2/evidence/**"
+      - "!assignment2/REPORT.md"
+      - "!assignment2/packer/**"
+      - ".github/workflows/assignment2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assignment2-${{ github.repository }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: assignment2/terraform
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Tooling goes in BEFORE provisioning, so nothing sits between
+      # "apply" and "converge".
+      - name: Install Ansible, the AWS collections and boto3
+        run: |
+          python3 -m pip install --quiet "ansible-core>=2.16" boto3 botocore
+          ansible-galaxy collection install amazon.aws community.aws
+
+      # The aws_ssm connection plugin shells out to this native binary.
+      - name: Install the SSM Session Manager plugin
+        run: |
+          curl -sSfL -o /tmp/ssm.deb \
+            "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb"
+          sudo dpkg -i /tmp/ssm.deb
+          session-manager-plugin --version
+
+      # Session-scoped Academy credentials. No SSH key is stored anywhere:
+      # Ansible reaches the instances over SSM with these same credentials.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: terraform init
+        run: terraform init -input=false
+
+      - name: terraform plan
+        run: terraform plan -input=false -no-color
+
+      - name: terraform apply
+        run: terraform apply -input=false -auto-approve -no-color
+
+      # Runs immediately after the apply, nothing manual in between.
+      - name: Converge the instances with Ansible over SSM
+        working-directory: assignment2/ansible
+        run: |
+          for i in $(seq 1 30); do
+            ansible role_web -m ansible.builtin.ping && break
+            echo "waiting for the SSM agent to register ($i/30)"; sleep 10
+          done
+          ansible-playbook site.yml -l role_web
