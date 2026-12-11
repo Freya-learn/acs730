@@ -1,0 +1,11 @@
+Fri Dec 11 15:13:32 UTC 2026
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Fri, 11 Dec 2026 15:13:32 GMT
+Connection: close
+Content-Type: text/html; charset=utf-8
+Content-Length: 27
+
+ACS730 Lab 4 -- version v1
+
+{"status":"ok","version":"v1"}
