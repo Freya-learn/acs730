@@ -1,0 +1,27 @@
+{
+    "Policy": {
+        "PolicyName": "acs730-lab8-deploy",
+        "PolicyId": "ANPA2UQROSUDLCJS6EC4C",
+        "Arn": "arn:aws:iam::731254789382:policy/acs730-lab8-deploy",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 0,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2026-12-12T00:21:07+00:00",
+        "UpdateDate": "2026-12-12T00:21:07+00:00"
+    }
+}
+
+Sat Dec 12 00:21:14 UTC 2026
+{
+    "UserId": "AROA2UQROSUDGCXIFLWQ4:i-081939b895bf991c5",
+    "Account": "731254789382",
+    "Arn": "arn:aws:sts::731254789382:assumed-role/LabRole/i-081939b895bf991c5"
+}
+
+=== create-policy succeeded, so the policy is deleted ===
+delete-policy: OK
+
+
+An error occurred (NoSuchEntity) when calling the GetPolicy operation: Policy arn:aws:iam::731254789382:policy/acs730-lab8-deploy was not found.
