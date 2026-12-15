@@ -1,0 +1,27 @@
+  timings
+  ──────────────────────────────────────────
+  disk i/o             57.014µs
+  parsing              1.586341ms
+  adaptation           135.798µs
+  checks               7.639832ms
+  total                9.418985ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     17
+  files read           2
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
