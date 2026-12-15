@@ -1,0 +1,6 @@
+Waiting for deployment "acs730-web" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "acs730-web" rollout to finish: 1 of 2 updated replicas are available...
+deployment "acs730-web" successfully rolled out
+NAME                         READY   STATUS    RESTARTS   AGE
+acs730-web-6c9657d6c-8h6zn   1/1     Running   0          5s
+acs730-web-6c9657d6c-tnsgx   1/1     Running   0          5s
