@@ -1,7 +1,4 @@
 # ACS730 final practice -- supporting AWS infrastructure for the deployed app.
-#
-# This configuration is VALID Terraform. `terraform validate` passes. That is
-# the point: Terraform has no opinion about who can reach your instances.
 
 terraform {
   required_version = "~> 1.10"
@@ -42,6 +39,16 @@ variable "app_port" {
   default     = 8000
 }
 
+variable "allowed_cidr" {
+  description = "Only this CIDR may reach the NodePort, for example 203.0.113.10/32."
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.allowed_cidr, 0)) && var.allowed_cidr != "0.0.0.0/0"
+    error_message = "allowed_cidr must be a valid CIDR and must not be 0.0.0.0/0."
+  }
+}
+
 locals {
   common_tags = {
     Project   = var.project
@@ -69,18 +76,17 @@ resource "aws_subnet" "app" {
   })
 }
 
-# Written in a hurry by somebody who wanted the demo to work.
 resource "aws_security_group" "app" {
   name        = "${var.project}-app"
-  description = "Application node access"
+  description = "Application NodePort access from an allowed CIDR only"
   vpc_id      = aws_vpc.app.id
 
   ingress {
-    description = "Application and node ports"
-    from_port   = 0
-    to_port     = 65535
+    description = "Application NodePort 30080 from allowed CIDR"
+    from_port   = 30080
+    to_port     = 30080
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.allowed_cidr]
   }
 
   egress {

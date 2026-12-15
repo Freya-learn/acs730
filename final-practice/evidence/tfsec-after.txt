@@ -1,0 +1,48 @@
+
+Result #1 HIGH Topic encryption does not use a customer managed key. 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  monitoring.tf:3
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    1    resource "aws_sns_topic" "alerts" {
+    2      name              = "${var.project}-alerts"
+    3  [   kms_master_key_id = "alias/aws/sns" ("alias/aws/sns")
+    4    
+    5      tags = local.common_tags
+    6    }
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-sns-topic-encryption-use-cmk
+      Impact Key management very limited when using default keys.
+  Resolution Use a CMK for SNS Topic encryption
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/sns/topic-encryption-use-cmk/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sns_topic#example-with-server-side-encryption-sse
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             68.683µs
+  parsing              8.918523ms
+  adaptation           11.007989ms
+  checks               9.424616ms
+  total                29.419811ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     15
+  files read           2
+
+  results
+  ──────────────────────────────────────────
+  passed               4
+  ignored              4
+  critical             0
+  high                 1
+  medium               0
+  low                  0
+
+  4 passed, 4 ignored, 1 potential problem(s) detected.
+
